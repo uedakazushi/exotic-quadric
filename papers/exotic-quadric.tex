@@ -1,0 +1,703 @@
+\RequirePackage{fix-cm}
+\documentclass[a4paper,11pt]{ltjsarticle}
+\usepackage{amsmath,amssymb,amsthm,geometry,booktabs}
+\geometry{margin=25mm}
+\usepackage[unicode,colorlinks=true,linkcolor=blue,citecolor=blue,urlcolor=blue]{hyperref}
+\hypersetup{pdftitle={高次元のエキゾチックなアフィン球面}}
+\newtheorem{theorem}{定理}[section]
+\newtheorem{lemma}[theorem]{補題}
+\newtheorem{proposition}[theorem]{命題}
+\newtheorem{corollary}[theorem]{系}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{注意}
+\renewcommand{\proofname}{証明}
+\newcommand{\C}{\mathbb C}
+\newcommand{\R}{\mathbb R}
+\newcommand{\Z}{\mathbb Z}
+\newcommand{\A}{\mathbb A}
+\newcommand{\OO}{\mathcal O}
+\newcommand{\m}{\mathfrak m}
+\DeclareMathOperator{\Aut}{Aut}
+\DeclareMathOperator{\ML}{ML}
+\DeclareMathOperator{\Res}{Res}
+\DeclareMathOperator{\SH}{SH}
+\DeclareMathOperator{\Tot}{Tot}
+\newcommand{\dd}{\mathrm d}
+\newcommand{\ii}{\mathrm i}
+\newcommand{\norm}[1]{\lVert#1\rVert}
+\numberwithin{equation}{section}
+\title{高次元のエキゾチックなアフィン球面\\
+\large 可縮曲面上の構成、完全シンプレクティック型と体積形式の周期}
+\author{}
+\date{2026年12月26日\quad v0.1\quad 研究草稿}
+\begin{document}
+\maketitle
+\begin{abstract}
+可縮アフィン曲面上の一点に台を持つ長さ $d$ の曲線的な部分スキームから、
+二次形式を加えて複素次元 $n\ge3$ のアフィン多様体を作る。
+その完全シンプレクティック型を局所模型
+$x^du+\sum_{j=1}^{n-1}w_j^2=1$ に帰着する。
+$d=1$ では標準余接束が得られ、底を対数一般型に取ると
+アフィン空間との直積後にも双正則型が点を記憶する。
+$n,d$ がともに奇数で $d>1$ なら微分同相型を保ったまま柔軟な Weinstein 模型が得られる。
+さらに代数的体積形式の周期で部分スキームと生成系の行列式を読み取る。
+底の次元を増すと、双正則型のパラメータ数を増やせる。同じ複素多様体上の相異なる代数構造がアフィン直線との直積で同型になる族を構成する。
+\end{abstract}
+
+\section{序論と主結果}
+複素数体上で $Q_n=\{w_0^2+\cdots+w_n^2=1\}\subset\A^{n+1}$ と置く。
+エキゾチックなアフィン球面とは、$Q_n$ と微分同相で代数的に非同型な
+滑らかなアフィン多様体をいう。この条件と、双正則非同型、完全シンプレクティック
+非同型を区別する。アフィン多様体には閉代数的埋め込みからの
+標準 Liouville 形式の制限を用いる。
+
+$S$ を滑らかな位相的に可縮な複素アフィン曲面、$p\in S$ とする。
+$R=\OO(S)$ の元 $a,b$ で $(a,b)=\m_p$ となるものが存在する
+\cite[補題6]{Du}。$p$ で $a,b$ は正則局所座標である。
+$d\ge1$ とし、$P,H\in\C[t]$ を
+\[
+ P(0)=0,\quad H(0)=1,\qquad \deg P,\deg H<d
+\]
+と取る。$P=0$ も許す。$n\ge3$、$r=n-3$、$z\in\A^r$、$q(z)=\sum z_j^2$ とし、
+\begin{equation}\label{eq:X}
+ c=H(a)(b-P(a)),\qquad
+ X=X_{n,d}(S;a,b;P,H)=\{a^du+cv+q(z)=1\}\subset S\times\A^{r+2}
+\end{equation}
+と置く。$a,c$ も $\m_p$ を生成する。実際 $H(a)-1$ は $a$ の倍数である。
+また $I=(a^d,c)=(a^d,b-P(a))$ で、$R/I\simeq\C[t]/(t^d)$、$a\mapsto t$ である。
+台が一点である有限長環はその点での完備化から計算できる。
+
+\begin{theorem}[局所模型への帰着]\label{th:main}
+任意の $S$ と上のデータについて、$X$ は滑らかなアフィン $n$ 次元多様体で、
+次の模型と完全シンプレクティック同型である。
+\[
+ M_{n,d}=\{x^dU+yV+q(z)=1\}\subset\A^{n+1}.
+\]
+微分同相型は、次数 $d$ の写像 $e_d:S^n\to S^n$ に対する
+$\Tot(e_d^*TS^n)$ である。
+\begin{enumerate}
+\item $d=1$ なら $X$ は標準 $T^*S^n$ と完全シンプレクティック同型である。
+\item $n,d$ が奇数で $d>1$ なら $X$ は $T^*S^n$ と微分同相であるが、
+標準構造とシンプレクティック同型でない。実際 $M_{n,d}$ は柔軟である。
+\item $n$ が偶数なら中間次元の生成元の自己交叉数の絶対値は $2d$ である。
+従ってこの構成で $Q_n$ と微分同相になるのは $d=1$ に限る。
+\end{enumerate}
+\end{theorem}
+
+\begin{theorem}[安定な双正則非同型]\label{th:an}
+$S$ を対数一般型とする。任意の $k\ge0$ について
+$X\times\C^k$ は $Q_n\times\C^k$ と双正則同型でない。
+二つの対数一般型の底について、同じ $n,k$ の円筒が双正則同型なら
+底の代数的同型 $(S,p)\simeq(S',p')$ が誘導される。
+$d=d'=1$ ではこの条件は十分であり、安定化前に代数的に同型である。
+特に Ramanujam 曲面上には各 $n\ge3$ について、標準余接束と完全シンプレクティック
+同型で、安定化後にも互いに双正則非同型なアフィン球面の滑らかな二次元族がある。
+\end{theorem}
+
+\begin{theorem}[代数構造と消去]\label{th:alg}
+自明な自己同型群を持つ対数一般型の $S$ と $a,b,n$ を固定する。
+式\eqref{eq:X}の二つの代数多様体が同型であるための必要十分条件は
+$(d,P,H)=(d',P',H')$ である。
+一方 $d,P$ を固定して $H$ を動かすと、全て双正則同型で、
+$\A^1$ との直積は全て代数的に同型である。
+従って任意の固定した奇数 $n\ge3$ において、各奇数 $d\ge3$ ごとに、
+同じ双正則型、同じ完全シンプレクティック型、同じ代数的円筒を持つ
+$(d-1)$ パラメータの相異なるエキゾチックなアフィン球面がある。
+\end{theorem}
+
+\subsection{先行研究と本稿の位置}
+Dubouloz--Finston \cite{DF} は穿孔平面上の加法群束から
+三次元のエキゾチックなアフィン球面を構成し、双正則同型と円筒の同型が
+代数的同型を強制しない例も与えた。Dubouloz \cite[命題10、系11、定理16]{Du}
+は可縮曲面上の構成と被約点を動かす三次元の族を与えた。
+$r=0$ の方程式はこの構成である。$r>0$ では点の上にもファイバーがあり、
+底から点を除くだけでは全空間の分類にならない。対数一般型への正則写像には
+Zaidenberg \cite[定理1.2、補題1.8]{Zai} が整理した Sakai らの結果を用いる。
+
+Maydanskiy--Seidel \cite[訂正、式(3)]{MS} は $d=2$ で
+零切断の逆像の法束を調べ、微分同相型に次元の制約があることを示した。
+Casals--Murphy \cite[定理1.1(a)]{CM} は $d\ge2$ で
+$M_{n,d}$ の柔軟性を証明している。ここで $yV$ は二平方和に線形変換できる。
+本稿のシンプレクティックな主張の中心は、任意の可縮曲面上でこの模型と
+同じ完全シンプレクティック型を得る点にある。局所領域の外側を
+劣臨界な積コボルディズムにして Cieliebak--Eliashberg \cite{CE} を適用する。
+特に $d=1$ では内側の柔軟性を要求しない。
+
+非被約点ではイデアルを生成する順序付き二元の選び方に注意を要する。
+\cite[arXiv 版、例2・命題3]{Du} との関係は第\ref{sec:period}節で扱う。
+本稿は以上の先例からの拡張を提示する研究草稿であり、
+優先権、掲載版との差異および証明の第三者による検証は未確定である。
+
+\section{実球面と微分同相型}\label{sec:top}
+射影 $\pi:X\to S$ を考える。$S^*=S\setminus\{p\}$ 上では
+$u,v$ の一方を解くと、ファイバー $\A^{r+1}$ の局所自明束になる。
+$p$ 上は
+\[
+ E=\pi^{-1}(p)=\A^2\times\{q(z)=1\}
+\]
+である。$r=0$ では空であり、$r>0$ では $z$ の一つで方程式を解ける。
+従って $\pi$ は滑らかであり、$X$ は滑らかな既約アフィン多様体である。
+
+\begin{lemma}\label{lem:local}
+$a,c$ が座標となる $p$ のまわりの小球 $B$ に対し
+$X_B=\pi^{-1}(B)\to X$ はホモトピー同値である。
+また $X_B$ を $x=a,y=c$ で $M_{n,d}$ に含めた写像もホモトピー同値である。
+\end{lemma}
+\begin{proof}
+$B\setminus p\to S^*$ はホモトピー同値である。実際、両空間は
+実余次元四の一般位置により単連結で、可縮性と対の切除により
+ホモロジー同型が従う。従って $E$ の補集合についても同じ結論になる。
+$r>0$ では $E$ の実余次元が四なので、その付加は基本群を変えない。
+対 $(X,X\setminus E)$ と $(X_B,X_B\setminus E)$ の相対ホモロジーは切除で一致し、
+長完全列と単連結 CW 複体に対する Whitehead の定理を使える。
+$M_{n,d}$ には同じ議論を底 $\C^2$ で用いる。
+\end{proof}
+
+\begin{lemma}\label{lem:sphere}
+$M_{n,d}$ における次の部分多様体は埋め込まれた $S^n$ であり、
+その包含はホモトピー同値である。
+\[
+ L=\{U=\overline{x^d},\ V=\bar y,\ z\in\R^r,\ |x|^{2d}+|y|^2+|z|^2=1\}.
+\]
+その実法束は $e_d^*TS^n$ に同型である。
+\end{lemma}
+\begin{proof}
+正の各半直線上でレベルを一度横断するので $L$ は球面である。
+$r=0$ では穿孔底への射影によって主張が従う。
+$r>0$ では $E$ と横断的に交わり、交わりは
+$\{U=V=0,\ z\in S^{r-1}\}$ である。$\{q=1\}$ は実球面に変形収縮する。
+よって包含は $(L,L\setminus E)$ から $(M_{n,d},M_{n,d}\setminus E)$ への
+相対ホモロジー同型を誘導する。ここでは法束の Thom 同型の自然性を用いた。
+補集合でも同型である。実際 $L\setminus E$ は $z$ を零へ縮めて
+$(x,y)$ を重み $(1/d,1)$ で拡大しながら $|x|^{2d}+|y|^2=1$ に収縮し、
+穿孔底への射影がホモトピー同値を与える。これで前補題と同様に結論を得る。
+
+$F:M_{n,d}\to M_{n,1}$ を $x\mapsto x^d$、他の座標はそのままとする。
+$L$ は標準実球面の逆像である。$d=1$ では恒等写像である。$d>1$ のとき分岐集合 $x=0$ では
+$\dd F$ の像は標的の第1座標の微分が零という部分空間であり、
+標準実球面の接空間は第1座標へ実線形に全射する。従って $F$ は横断的である。
+$L$ 上の次数は向きを選んで $d$ となる。これは
+$(x,y,z)\mapsto(x^d,y,z)$ の実球体への拡張の局所次数からも分かる。
+標準実球面の法束は複素構造によりその接束に同型なので主張を得る。
+\end{proof}
+
+\begin{proposition}\label{prop:smooth}
+$X$ は $\Tot(e_d^*TS^n)$ と微分同相である。
+\end{proposition}
+\begin{proof}
+$L$ を $(x,y,U,V)\mapsto(\epsilon x,\epsilon y,\epsilon^{-d}U,\epsilon^{-1}V)$
+で縮めた像は底に関して $B$ に入る。これを $L_\epsilon\subset X$ と書く。
+二つの補題により $L_\epsilon\to X$ はホモトピー同値で、法束も既知である。
+
+閉代数的埋め込みの二乗ノルムの十分大きい正則劣位集合を $D$ とする。
+臨界値集合は半代数的で Sard の定理により有限である。従って
+$X$ は $D$ の内部と微分同相である。$D$ は強多重劣調和関数の内部での
+小さな Morse 摂動により指数 $\le n$ のハンドルで作れる。
+負部分空間が複素直線を含まないためである。双対ハンドルの指数は
+$\ge n\ge3$ なので $\partial D\to D$ は基本群の同型を誘導する。
+
+$D$ の内部にある $L_\epsilon$ の閉管状近傍 $N$ を取り、
+$W=D\setminus\operatorname{Int}N$ とする。$W$ は余次元 $n\ge3$ の
+一般位置により単連結で、$\partial N$ も球面束の完全列から単連結である。
+$N\to D$ がホモトピー同値なので、切除により $H_*(W,\partial N)=0$、
+双対性により $H_*(W,\partial D)=0$ である。両端の包含はホモトピー同値となる。
+単連結な $h$-コボルディズム定理 \cite{Sm} を実次元 $2n\ge6$ で適用すると
+$W$ は積であり、$D$ の内部は法束の全空間と微分同相になる。
+\end{proof}
+
+偶数 $n$ では Euler 数の自然性から自己交叉数の絶対値は $2d$ である。
+奇数 $n$ では $TS^n$ の貼合せ類 $\tau\in\pi_{n-1}SO(n)$ に対して
+$2\tau=0$ である。実際、向きを反転する球面の鏡映による引き戻しは
+$-\tau$ を表すが、鏡映の微分にファイバーの $-1$ 倍を合成すれば
+向きを保つ束同型になる。従って奇数 $d$ なら $d\tau=\tau$ である。
+これはホモトピー型だけから微分同相型を推論する際に落ちる情報である。
+
+\section{完全シンプレクティック型の局所化}\label{sec:local}
+\subsection{完備化と埋め込み}
+$\dd^c f=-\dd f\circ J$ とし、二乗ノルム $\Phi$ に対して
+$\lambda=\dd^c\Phi/4$ とする。Liouville 場は周囲の半径ベクトルの半分の
+接空間への直交射影である。長さの線形成長と閉埋め込みにより完備であり、
+$\Phi$ の十分大きい正則劣位集合の完備化がもとの多様体になる。
+
+\begin{lemma}\label{lem:moser}
+閉代数的埋め込みを取り替えても完備化の完全シンプレクティック型は変わらない。
+またコンパクトな Liouville 領域の滑らかな族では完備化は全て完全シンプレクティック同型である。
+\end{lemma}
+\begin{proof}
+二つの二乗ノルム $\Phi_0,\Phi_1$ の凸結合について臨界点全体は一様に有界である。
+さもなければ無限遠での半代数的曲線選択と単調性 \cite[第2章]{BCR} により、
+無限遠に向かう弧で両者が同時に真に増加し導関数も正となるものを取れる。
+各点の臨界条件を弧の接ベクトルに適用すると矛盾する。
+従って共通の十分大きなレベルで切り取れる。
+
+コンパクトな族を境界の Liouville 襟を保つよう自明化し、端に
+$\lambda_t=e^s\alpha_t$ を付ける。
+$\iota_{Y_t}\dd\lambda_t=-\dot\lambda_t$ の解は端で $s$ に依らず、
+有限時間で無限遠へ逃げない。流れによる引き戻しの時間微分は
+$\dd(\lambda_t(Y_t))$ の引き戻しとなる。従って完全同型を得る。
+実際、端では $\dot\lambda_t(\partial_s)=0$ から $\lambda_t(Y_t)=0$ である。
+\end{proof}
+
+\subsection{重みを変えた関数}
+$S$ の閉代数的埋め込み $\iota$ を $\iota(p)=0$ と取る。
+各座標の全二次単項式も加えた埋め込みの正定値 Hermite 二乗ノルムを
+$\rho$ とし、Morse 関数となるように選ぶ。実際、非零の像点
+$\xi=(w,w\otimes w)$ で、Hermite 行列の変化で得る勾配の空間は
+$(\ii\xi)^\perp$（実内積）である。$\ii\xi$ が像に接するなら第二成分は
+$2\ii w\otimes w$ でもなければならず矛盾する。従って微分の変化は
+余接空間全体に及び、パラメータ横断性が使える。$p$ では元から正定値である。
+半代数性より臨界点は有限個で、$\rho$ の零点は $p$ だけである。
+
+$A\ge1$ に対し $u=A^{d/2}U,\ v=A^{1/2}V$ と取り替え、
+\begin{equation}\label{eq:scale}
+ x=\sqrt A\,a,\quad y=\sqrt A\,c,\quad
+ h=|x|^{2d}+|y|^2,\qquad
+ \Phi_A=A\rho+|U|^2+|V|^2+2|z|^2
+\end{equation}
+と置く。方程式は $x^dU+yV+q(z)=1$ である。$x,y$ は $p$ の近傍でのみ
+座標として使う。$\Phi_A$ は各 $A$ で閉代数的埋め込みの二乗ノルムである。
+
+\begin{lemma}[臨界点の分離]\label{lem:crit}
+$A$ が十分大きいとき、$\Phi_A$ の臨界点は次の二群に分かれる。
+\begin{enumerate}
+\item $p$ の座標近傍で $(x,y,U,V,z)$ が一様に有界であるもの。
+この群の臨界値は一様に有界である。
+\item $\rho$ の $p$ 以外の各臨界点の近くに一つずつある非退化臨界点。
+指数は対応する $\rho$ の指数で高々二、臨界値は無限大に向かう。
+\end{enumerate}
+\end{lemma}
+\begin{proof}
+$s\in S^*$ 上では $(U,V)$ をアフィン直線上で最小化する。
+臨界点での値と残る関数は
+\[
+ (U,V)=\frac{1-q(z)}{h}(\overline{x^d},\bar y),\qquad
+ A\rho+\frac{|1-q(z)|^2}{h}+2|z|^2 .
+\]
+消去した方向は正定値である。$z$ の停留条件は
+$h z=(1-q(z))\bar z$ であり、$z\ne0$ なら
+$h q(z)=(1-q(z))|z|^2$ から $0<q(z)<1$、
+さらに $|1-q(z)|=h$ なので $z$ は実である。
+底変数に関する微分を $\dd_S$ と書くと二つの場合がある。
+\begin{align}
+ z=0 &: \quad A\dd\rho+\dd_S(1/h)=0, \label{eq:b0}\\
+ z\ne0 &: \quad |z|^2=1-h,\quad 0<h<1,\quad A\dd\rho-\dd_S h=0.
+ \label{eq:b1}
+\end{align}
+$s=p$ では $q=1$ であり、$U,V$ が自由に動くため臨界点では $U=V=0$、
+さらに $z$ は実単位球面上にある。$r=0$ のときこの場合はない。
+
+\smallskip\noindent\textbf{無限遠の除去。}
+$A\to\infty$ と同時に底点が無限遠へ逃げるなら、半代数的曲線選択
+（例えば $A^{-1},(1+\rho)^{-1}$ を座標に加えコンパクト化する）により
+いずれかの式を満たす滑らかな弧 $s(A)$ を取れる。
+$\rho(s(A))\to\infty$ で単調性からその導関数 $\rho'$ は終局的に正である。
+$h=A^d|a|^{2d}+A|c|^2$ は底点を固定した偏微分 $\partial_Ah\ge0$ を持つ。
+全微分をプライムで表すと、\eqref{eq:b0}では
+\[
+ (1/h)'=-A\rho'-(\partial_Ah)/h^2\le -A\rho',
+\]
+となり、積分すると $1/h>0$ に反する。\eqref{eq:b1}では
+$h'=A\rho'+\partial_Ah\ge A\rho'$ であり、$h<1$ に反する。
+ここでは $a,c$ が無限遠で同時に小さくならないという仮定を用いていない。
+
+\smallskip\noindent\textbf{点から離れたコンパクト集合。}
+$S^*$ のコンパクト集合では $h\ge C A$ となる。ただし以下の $C>0$ は
+式ごとに取り直してよい。$\dd_S$ の一階、二階の各成分に対して
+\[
+ |\partial^j_S h|\le C A^{j/2}h\qquad (j=1,2)
+\]
+である。実際、$x,y$ の各導関数は $O(\sqrt A)$、多項式
+$|x|^{2d}+|y|^2$ の二階までの導関数は $O(1+h)$ である。
+従って $(Ah)^{-1}\to0$ は $C^2$ 収束である。
+\eqref{eq:b1}は消え、\eqref{eq:b0}は $\rho$ の小さい $C^2$ 摂動に帰着する。
+各非退化零点の一意な持続は勾配の局所写像度と、狭い座標球で
+Hessian が一定可逆行列に一様に近いことからも従う。
+$z=0$ での $z$ 方向の二次項は
+$2|z|^2-2\operatorname{Re}q(z)/h$ で正定値、混合項は零である。
+これが第二群を与える。
+
+\smallskip\noindent\textbf{点の近傍。}
+$a,c$ の実半径方向の Euler 場を $D$ とし、$B_0=|x|^2+|y|^2$ と書く。
+正定値な二次主要部により $AD\rho\asymp B_0$ であり、
+$2h\le Dh\le2dh$ である。
+\eqref{eq:b0}では $AD\rho=Dh/h^2$ なので $B_0 h\asymp1$ である。
+従って $B_0,h$ は上にも正の下にも有界で、$|U|^2+|V|^2=1/h$ も有界である。
+\eqref{eq:b1}では $h<1$、$|U|^2+|V|^2=h$ から同じ上界を得る。
+$A\rho\asymp B_0$ と合わせて第一群の主張を得る。
+\end{proof}
+
+\subsection{切り取りと貼り合わせ}
+\begin{proposition}\label{prop:exact}
+$X$ と $M_{n,d}$ は完全シンプレクティック同型である。
+\end{proposition}
+\begin{proof}
+$\rho$ の $a,c$ による二次主要部を $B(x,y)$ と書く。固定された
+$(x,y,U,V,z)$ のコンパクト集合上で、拡大した座標表示は $A$ が十分大きければ定義され、
+$\Phi_A$ は $C^\infty$ で
+\[
+ \Phi_\infty=B(x,y)+|U|^2+|V|^2+2|z|^2
+\]
+に収束する。固定した $K$ に対して $\Phi_A\le K$ は全体がこの表示の
+有界な範囲に収まる。実際 $\rho\le K/A$ と $\rho$ の固有性が底点を $p$
+の近くに限り、そこで $A\rho\asymp B_0$ を使える。
+
+補題\ref{lem:crit}の第一群の上界と、模型上での $\Phi_\infty$ の全臨界値
+より大きい $K$ を固定する。$D_A=\{\Phi_A\le K\}$ は、上の同一視で
+$\{\Phi_\infty\le K\}$ と Liouville 変形同値である。実際、後者と
+$D_A$ を内部に含む大きな閉球上で二関数を線形補間すれば、球面上で
+値は $K$ より大きく、$K$ の近くで微分が一様に零から離れる。
+補題\ref{lem:moser}で完備化は模型と完全同型である。
+さらに $D_A\to X$ はホモトピー同値である。すなわち
+$D_A\to X_B\to M_{n,d}$ を拡大座標で見ると、上の変形と
+$\Phi_\infty$ の外側の臨界点の非存在により合成がホモトピー同値になる。
+$X_B\to M_{n,d}$ は底の拡大とファイバーの逆拡大を挟んだ
+補題\ref{lem:local}の同値で、$X_B\to X$ も同値である。
+
+$\Phi_A$ の全臨界値の上でさらに切り、$D_A$ の外側のコンパクトな
+コボルディズムを $W$ とする。内端は単連結である。
+実際、$D_A$ は単連結で、内部の Morse 摂動の双対指数は $\ge n$ である。
+外端も同様である。$W$ の基本群は van Kampen により自明で、
+命題\ref{prop:smooth}と同じ切除と双対性が $W$ を $h$-コボルディズムとする。
+従って滑らかな積である。
+
+$W$ 上では補題\ref{lem:crit}により全指数が $\le2<n$ で、
+強多重劣調和 Morse 関数が劣臨界 Weinstein 構造を与える。
+必要なら内部で臨界値のみを小さく分離する。
+\cite[定理5.3、系6.2、系6.3]{CE} を用い、負端の襟を固定して
+臨界点のない構造へ変形できる。ここで積上の射影は両端の襟で元の関数と
+一致するよう選べる。従って $D_A$ を固定したまま貼り合わせ、
+補題\ref{lem:moser}を適用できる。最後のコボルディズムは Liouville 流で
+内端の襟を伸ばすだけなので完備化は変わらない。
+\end{proof}
+
+
+\begin{proof}[定理\ref{th:main}の証明の結び]
+命題\ref{prop:smooth}と命題\ref{prop:exact}で二つの同型を得た。
+$d=1$ では複素線形座標変換で $Q_n$ に移り、二乗ノルムを標準のものに戻す。
+$w=\xi+\ii\eta$ とすると
+\[
+ (\xi,\eta)\longmapsto
+ \left(\xi/|\xi|,-|\xi|\eta\right)\in T^*S^n
+\]
+は微分同相である。実際 $\xi\cdot\eta=0,\ |\xi|^2=1+|\eta|^2$ であり、
+$|\eta|\sqrt{1+|\eta|^2}$ は零から無限大へ増加する。
+標準余接形式の引き戻しは $-\eta\cdot\dd\xi$ で、
+$\tfrac12(\xi\cdot\dd\eta-\eta\cdot\dd\xi)$ と一致する。
+
+$d>1$ なら \cite[定理1.1(a)]{CM} と \cite[定理3.2、捩り零]{MuS} により
+模型のシンプレクティックコホモロジーは消える。
+標準球面の余接束では自由ループ空間のホモロジーにより非零である
+\cite{AS}。球面はスピンであり、定値ループの包含は評価写像の切断である。
+もし標準余接束からシンプレクティック同型があれば、零切断の小さい
+閉余接円板束の像は大きな模型領域に入る。原始形式の差は $H^1=0$ により完全である。
+この完全埋め込みへの単位的 Viterbo 移送
+\cite[定理3.8]{MuS} は零環から非零環への単位的写像となり矛盾する。
+これで無限遠で同型が円筒状であることを仮定する必要もない。
+\end{proof}
+
+\section{底の解析的復元}\label{sec:analytic}
+\begin{lemma}\label{lem:desc}
+$S'$ を滑らかな対数一般型アフィン曲面とする。
+ある点で階数二の正則写像 $F:X\times\C^k\to S'$ は一意な代数的射
+$\sigma:S\to S'$ により $F=\sigma\circ\pi$ と書ける。
+ここで円筒からの射影も $\pi$ と書いた。
+\end{lemma}
+\begin{proof}
+$\Delta$ を複素単位円板とする。$\Delta\times\C$ から $S'$ への
+正則写像はどこでも階数二未満である。これは体積双曲性と擬体積の減少性による
+\cite[定理1.2(a)、補題1.8の証明]{Zai}。
+実際、$\C$ の方向を任意に拡大できるので始域の擬体積は恒等的に零であり、
+階数二の開集合があれば像の開集合での非退化性に反する。
+
+$S^*$ 上の積チャート $B'\times\C^{r+1+k}$ を考える。階数二の点で鉛直微分が
+零でなければ、その像と独立な像を持つ接ベクトルを一つ選ぶ。
+後者を実現する小円板の各点からファイバー内で最初の鉛直直線に平行な直線を引くと、
+$\Delta\times\C$ から $S'$ への階数二の写像ができる。
+従って階数二の稠密開集合で鉛直微分が消え、全チャートで消える。
+ファイバーが連結なので $F$ は $S^*$ 上の正則写像に降りる。
+$S'$ の閉アフィン埋め込みを使い各成分に Hartogs の定理を適用すると
+$p$ にも延び、方程式は恒等定理で保たれる。
+この階数二の曲面間の正則写像は \cite[定理1.2(b)]{Zai} により代数的である。
+一意性も稠密開集合で従う。
+\end{proof}
+
+\begin{proof}[定理\ref{th:an}の証明]
+$Q_n$ には $xU+\sum w_j^2=1$ の $x\ne0$ で
+$\C^*\times\C^{n-1}$ という稠密開集合がある。円筒を取ってもこのチャートの
+普遍被覆は複素アフィン空間なので、上と同じ階数の議論で $S$ への
+階数二の正則写像はない。一方 $X$ の射影は階数二である。
+
+二つの円筒の双正則同型と逆写像に補題\ref{lem:desc}を使えば、誘導される
+射は互いに逆である。$r=0$ では底の像から欠けている点が $p$ である。
+$r>0$ では $p$ 上だけファイバーが $S^{r-1}$ のホモトピー型を持つ。
+$r=1$ ではこれを二つの連結成分で検出する。この差は円筒を取っても保たれる。
+
+被約点の場合の逆は次の行列操作から従う。底を同一視して
+列 $F=(a,b)^t,\ F'=(a',b')^t$ がともに $\m_p$ を生成するとする。
+$F'=MF$ と書くと $\delta=\det M(p)\ne0$ である。
+$M$ の各行に $(-b,a)$ の任意の倍数を加えても像は変わらず、
+行列式の変化は $-s b'+t a'$ と書ける。従って行列式を $\delta$ にできる。
+この可逆行列の逆転置で $(u,v)^t$ を移せば同型となる。
+
+最後に \cite[注意8、第2.3節、命題14]{Du} を用いる。
+Ramanujam 曲面は可縮な対数一般型アフィン曲面で $\Aut(S)=1$ である。
+$S\times S$ の対角のイデアルへの全射 $\mathcal F\to I_\Delta$ を
+同文献の式(2.1)の階数二の束で取る。これと $I_\Delta\subset\OO$ の
+合成を全空間の線形関数 $\ell$ とみなし、
+$\Tot(\mathcal F)\times\A^r$ で $\ell+q=1$ と置いて第一因子へ射影する。
+各 $\{p\}\times S$ で束は自明で線形関数の係数は $\m_p$ を生成する。
+各ファイバー内で方程式の微分が零にならないので、この射影は滑らかである。
+以上により族の異なる点のファイバーは安定化後にも双正則非同型である。
+\end{proof}
+
+\begin{corollary}
+対数一般型の底に対し、任意の $k\ge0$ で
+$\ML(X\times\A^k)=R$ となる。ここで $\ML$ は全局所冪零導分の核の共通部分である。
+\end{corollary}
+\begin{proof}
+各加法群作用を射影と合成し補題\ref{lem:desc}を $k+1$ に使うと、
+時刻零での恒等性により作用は底を固定する。逆に
+\[
+ c\partial_u-a^d\partial_v,\qquad
+ a^d\partial_{z_j}-2z_j\partial_u
+\]
+および円筒の平行移動は局所冪零で、$a\ne0$ 上でファイバーの接空間を張る。
+不変関数は一般ファイバーで定数となり、積チャートで $S^*$ 上の正則関数に降りる。
+正規性から $p$ に延びる。
+\end{proof}
+
+\section{体積形式の周期と生成系の復元}\label{sec:period}
+$S$ の Picard 群は零である \cite[第2.1節]{Du}。消えない代数的二形式を
+$\eta$ とし、$p$ で $\eta=J(a,b)\dd a\wedge\dd b$ と書く。
+$X$ の消えない代数的 $n$ 形式
+\[
+ \omega=\Res_X\frac{\eta\wedge\dd u\wedge\dd v\wedge
+       \dd z_1\wedge\cdots\wedge\dd z_r}{a^du+cv+q(z)-1}
+\]
+を取る。$X$ の単元は定数である。実際、一般ファイバーがアフィン空間なので
+単元とその逆は $S^*$ 上に降り、さらに $S$ に延びる。$S$ 上の単元には
+単連結性から正則対数が存在する。滑らかな射影 SNC 完備化で各境界の
+小周回上の巻数が零なので、各境界での位数も零であり定数となる。
+従って $\omega$ は定数倍を除いて内在的である。
+
+\begin{proposition}[周期公式]\label{prop:period}
+$\Gamma$ を $H_n(X,\Z)$ の生成元とする。零でない定数倍を除き、$h\in R$ に対し
+\begin{equation}\label{eq:period}
+ T(h)=\int_\Gamma \pi^*h\,\omega
+ \ \doteq\ [t^{d-1}]
+ \left(h(t,P(t))\,\frac{J(t,P(t))}{H(t)}\right).
+\end{equation}
+ここで $h$ は $a,b$ による局所展開を用い、定数倍は $h$ に依存しない。
+\end{proposition}
+\begin{proof}
+$L_\epsilon$ を補題\ref{lem:sphere}の縮小した球面として使う。
+局所座標 $a,c$ で
+\[
+ h\eta=G(a,c)\dd a\wedge\dd c,\qquad
+ G(a,c)=h(a,P(a)+c/H(a))\,J(a,P(a)+c/H(a))/H(a)
+\]
+である。$a,u$ を重み $(1,-d)$、$c,v$ を重み $(1,-1)$ で
+独立に回転する二円周はこの球面を保ち、その向きを保つ。
+分母は不変で、$\dd a\wedge\dd c\wedge\dd u\wedge\dd v$ の重みは
+$(1-d,0)$ である。従って $G$ の収束冪級数を平均すると
+$a^{d-1}c^0$ の項だけが残る。これは\eqref{eq:period}の係数である。
+
+その項の積分は零でない。実際 $a\mapsto a^d$ による標準模型からの
+留数形式の引き戻しは、$G=d a^{d-1}$ に対応する。
+球面間の次数は符号を除いて $d$ であり、像は標準実球面の
+二組の逆拡大による像である。この逆拡大は標準留数形式を保つ。
+標準二次超曲面での留数は実球面上で体積形式の非零定数倍である。
+従って比例定数は零でない。
+\end{proof}
+
+\begin{proof}[定理\ref{th:alg}の証明]
+代数的同型は補題\ref{lem:desc}と $\Aut(S)=1$ により底を固定する。
+よって $T$ の射影類を保つ。
+\[
+ \{h\in R\mid T(hk)=0\ \text{for all } k\in R\}=I.
+\]
+実際 $R/I=\C[t]/(t^d)$ で $J/H$ は単元であり、非零元の初項が
+$t^j$ の定数倍なら $t^{d-1-j}$ を掛ければ検出できる。
+従って $d$ と $b\bmod I=P(a)$ が決まる。さらに $J$ と $P$ を固定すると
+同じ完全対によって $1/H\bmod t^d$ が定数倍を除いて決まる。
+$H(0)=1$ と次数条件で $H$ 自身が決まる。
+
+逆に $d,P$ を固定し $B=b-P(a)$ とする。$H$ を $1$ から任意に変える
+同型を解析的に作る。$H$ の原点での対数の $d-1$ 次打切りを $l$ とすると
+$K=(\exp(l)-H)/a^d$ は $a$ の整関数である。
+\[
+ \begin{pmatrix}1&0\\-KB&\exp(l)\end{pmatrix}
+ \binom{a^d}{B}=\binom{a^d}{HB}
+\]
+より、逆転置をファイバーに使えば双正則同型を得る。
+
+一つの円筒を取ると $C H+D a^d=1$ を満たす $C,D\in\C[a]$ を用い、
+\[
+ \begin{pmatrix}
+ 1&0&0\\
+ 0&H&-D\\
+ -B&a^d&C
+ \end{pmatrix}
+ \begin{pmatrix}a^d\\B\\0\end{pmatrix}
+ =
+ \begin{pmatrix}a^d\\HB\\0\end{pmatrix}
+\]
+とできる。この行列式は一である。従って逆転置で代数的同型を得る。
+$C$ は $1/H$ の $d-1$ 次打切りで取れ、係数はパラメータについても多項式である。
+これは円筒を取った族全体の自明化を与える。
+\end{proof}
+
+
+\subsection{例と文献との照合}
+$n=5,\ d=3,\ P=0$ とする。各 $(s,t)\in\C^2$ に対し
+\[
+ a^3u+(1+sa+ta^2)b v+z_1^2+z_2^2=1
+\]
+は、$S$ を Ramanujam 曲面とすれば同じ微分多様体 $T^*S^5$ 上の例である。
+$J(a,0)$ の逆元を $a^3$ を法として $j(a)$ と書く。
+$T(a^2j),T(aj),T(j)$ の比は $1:-s:s^2-t$ である。
+従って次数三だけでも二つの係数を回収できる。
+$n=4$ で同じ重複度を用いると自己交叉の絶対値が六となるため、
+標準余接束上の例は $d=1$ で作る。
+
+\begin{remark}[非被約点の生成系]\label{rem:du}
+\cite[arXiv:1610.01409、例2]{Du} には、同じイデアルの二つの
+二元生成系を大域的な可逆行列で結べるという記述がある。
+非被約点にそのまま適用できないことは $I=(a^2,b)$ で分かる。
+$(a^2,b)^t$ を $(a^2,(1+a)b)^t$ に送る行列は、$I/I^2$ の基底で見て
+行列式が $1+a\bmod I$ である。これは大域単元から来ない。
+$r=0$ でも命題\ref{prop:period}の平均と補題\ref{lem:desc}は有効で、
+自明な自己同型群を持つ対数一般型の底なら二つの全空間も代数的に非同型である。
+従って同プレプリントの命題3で、任意の生成系を許すなら、対の同型から
+全空間の同型を導く向きには追加の配慮を要する。被約な一点については
+定理\ref{th:an}で直接確かめた。ここでは掲載版に同じ文言があるとは仮定しない。
+\end{remark}
+
+
+\subsection{曲線的な中心の全生成系}
+有限部分スキーム $Z$ が曲線的とは、ここでは
+$\OO(Z)\simeq\C[t]/(t^d)$ であることをいう。
+$F=(f,g)^t$ がそのイデアル $I$ を生成するとき、
+$I/I^2$ の二つの基底ベクトルの外積を定数倍を除いて考え、$o_F$ と書く。
+
+\begin{corollary}\label{cor:oriented}
+対数一般型の可縮曲面上で曲線的な一点を定める任意の $F$ に対し、
+$fu+gv+q=1$ の完全シンプレクティック型は $M_{n,d}$ のものである。
+同じ $n$ のこのような多様体が代数的に同型であることは、
+$(S,Z,o_F)$ が同型であることと同値である。
+\end{corollary}
+\begin{proof}
+二組の生成系 $F,F'$ が同じイデアルを与えるなら $F'=MF$ と書け、
+$\det M\bmod I$ は $\OO(Z)$ の単元である。
+これが定数なら定理\ref{th:an}の行列操作を $a,b$ の代わりに $f,g$ で行うと、
+$M$ の行列式を非零定数にできる。従って $o_F$ の一致は十分である。
+
+各 $p$ で $\m_p$ の二元生成系を選び、$d>1$ ならその一次結合で
+$a$ が $Z$ の接方向に非零の微分を持つようにする。このとき $a$ は
+$\OO(Z)$ を代数として生成する。$b\bmod I=P(a)$ を取れば
+$(a^d,b-P(a))\subset I$ は長さの一致から等号である。
+$(a^d,b-P(a))^t$ から $F$ への変換の行列式を $I$ を法として取り、
+定数項で割れば一意に $H$ を得る。従って $F$ は式\eqref{eq:X}の生成系へ
+可逆行列で移り、定理\ref{th:main}が適用できる。
+
+必要性について、与えられた同型が誘導する底の同型であらかじめ底を同一視する。
+この後は同型が底上なので $\Aut(S)$ が自明である必要はない。
+周期の消去イデアルから $I$ が一致し、共通の $a,b$ を選び直すと
+命題\ref{prop:period}から $H$ が一致する。従って向き $o_F$ も一致する。
+\end{proof}
+
+\section{高次元の底と双正則型のパラメータ数}\label{sec:product}
+\begin{theorem}\label{th:high}
+$B$ を位相的に可縮な滑らかなアフィン $m$ 次元多様体、$m\ge2$ とし、
+$p\in B$ の極大イデアルが $a_1,\ldots,a_m$ で生成されるとする。
+$n=2m-1+l$、$l\ge0$ とし
+\[
+ Y=\left\{\sum_{i=1}^m a_i u_i+\sum_{j=1}^l z_j^2=1\right\}
+ \subset B\times\A^{m+l}
+\]
+と置く。このとき $Y$ は標準 $T^*S^n$ と完全シンプレクティック同型である。
+$B$ が対数一般型なら、$Y$ と $Q_n$ は安定化後にも双正則非同型である。
+さらに $Y$ から最大階数の点を持つ正則写像で到達できる滑らかな
+対数一般型準射影多様体の最大次元は $m$ であり、これは $\C^k$ との直積でも変わらない。
+同じ $n$ のこのような多様体の円筒間の双正則同型は点付き底の代数的同型を誘導する。
+\end{theorem}
+\begin{proof}
+$\m_p/\m_p^2$ での基底性から $a_i$ は $p$ で局所座標である。
+点を除くと射影はアフィン空間束であり、特殊ファイバーは空か
+$\A^m\times Q_{l-1}$ である。補題\ref{lem:local}では実余次元を $2m$ とすればよい。
+局所模型は $\sum x_iU_i+\sum z_j^2=1$、すなわち標準二次超曲面である。
+特に全空間は単連結である。
+
+式\eqref{eq:scale}を $x_i=\sqrt A\,a_i,\ u_i=\sqrt A\, U_i$、
+$h=\sum |x_i|^2$、$\Phi_A=A\rho+\sum|U_i|^2+2|z|^2$ とする。
+線形制約のもとでの最小点は $U_i=(1-q)\bar x_i/h$ で、
+補題\ref{lem:crit}の二つの停留条件がそのまま成り立つ。
+無限遠では $\partial_A h=h/A$、点の近くでは $Dh=2h$ であり、
+点から離れたコンパクト集合では $1/(Ah)=O(A^{-2})$ が二階微分まで成り立つ。
+従って外側のハンドルの指数は $\le m<n$ である。命題\ref{prop:exact}の
+切り取り、単連結な積コボルディズムの変形が適用できる。
+
+到達可能な次元について、射影が $m$ を実現する。
+次元 $j>m$ の対数一般型の標的への階数 $j$ の正則写像があれば、
+積チャートの階数 $j$ の点で鉛直方向の一つが零でない像を持つ。
+これを $j-1$ 個の横断方向で補って、補題\ref{lem:desc}と同じ方法で
+$\Delta^{j-1}\times\C$ からの階数 $j$ の写像を得るが、体積双曲性に反する。
+$j=m$ のときも鉛直微分は同じ理由で消える。
+従って円筒が双正則同型なら $m$ が一致し、Hartogs の定理と
+\cite[定理1.2(b)]{Zai} により底の同型が得られる。底での点の識別と
+標準二次超曲面の排除は定理\ref{th:an}と同じである。
+\end{proof}
+
+\begin{corollary}\label{cor:dimension}
+$n\ge3$ とする。任意の $1\le k\le\lfloor(n+1)/4\rfloor$ に対して
+標準 $T^*S^n$ と完全シンプレクティック同型なエキゾチックなアフィン球面で、
+双正則型ごとのパラメータの重複が有限である滑らかな $2k$ 次元族が存在する。
+異なる $k$ の族は安定化しても双正則型を共有しない。
+\end{corollary}
+\begin{proof}
+Ramanujam 曲面の $k$ 個の直積を $B$ とする。
+対数標準束の外積の大きさから対数一般型であり、
+各因子の二元生成系を合わせて $m=2k$ 個の元を得る。
+定理\ref{th:an}の対角の束を各因子の対から引き戻して直和し、
+線形関数を足して族を作る。$\Aut(B)$ は有限である
+\cite[系1.3]{Zai}。定理\ref{th:high}から各双正則型は有限軌道に含まれ、
+$k$ は到達可能な最大次元の半分として復元される。
+\end{proof}
+
+\section{残る問題}
+偶数次元で、標準球面の余接束と微分同相かつ標準構造とシンプレクティック
+非同型な滑らかなアフィン多様体を得るには、本稿の単一点の重複度を変える
+方法を越える必要がある。また $d>1$ のとき、異なる $P$ や異なる $d$ が
+双正則に区別できる範囲は未決定である。命題\ref{prop:period}は代数的単元
+に依存し、正則単元に対して同じ結論を出すことはできない。
+最後に、シンプレクティックな局所化が曲線的でない有限完全交叉に対して
+どの局所データを保持するかが問題となる。
+
+\begin{thebibliography}{99}
+\bibitem{AS} A. Abbondandolo and M. Schwarz,
+On the Floer homology of cotangent bundles,
+\href{https://arxiv.org/abs/math/0408280}{arXiv:math/0408280};
+\href{https://arxiv.org/abs/1309.0148}{Corrigendum, arXiv:1309.0148}.
+\bibitem{BCR} J. Bochnak, M. Coste and M.-F. Roy,
+\emph{Real Algebraic Geometry}, Springer, 1998.
+\bibitem{CM} R. Casals and E. Murphy, Legendrian fronts for affine varieties,
+\href{https://arxiv.org/abs/1610.06977}{arXiv:1610.06977}.
+\bibitem{CE} K. Cieliebak and Y. Eliashberg, Flexible Weinstein manifolds,
+\href{https://arxiv.org/abs/1305.1635}{arXiv:1305.1635}.
+\bibitem{Du} A. Dubouloz, Families of exotic affine 3-spheres,
+\emph{Eur. J. Math.} 4 (2018), 212--222.
+本稿の参照番号は \href{https://arxiv.org/abs/1610.01409}{arXiv:1610.01409} による。
+\bibitem{DF} A. Dubouloz and D. R. Finston, On exotic affine 3-spheres,
+\href{https://arxiv.org/abs/1106.2900}{arXiv:1106.2900}.
+\bibitem{MS} M. Maydanskiy and P. Seidel, Lefschetz fibrations and exotic symplectic
+structures on cotangent bundles of spheres, with corrigendum,
+\href{https://arxiv.org/abs/0906.2230v3}{arXiv:0906.2230v3}.
+\bibitem{Sm} J. Milnor, \emph{Lectures on the $h$-Cobordism Theorem},
+notes by L. Siebenmann and J. Sondow, Princeton University Press, 1965.
+\bibitem{MuS} E. Murphy and K. Siegel, Subflexible symplectic manifolds,
+\href{https://arxiv.org/abs/1510.01867}{arXiv:1510.01867}.
+\bibitem{Zai} M. Zaidenberg, An analytic cancellation theorem and exotic algebraic structures
+on $\C^n$, $n\ge3$, \emph{Astérisque} 217 (1993), 251--282,
+\href{https://www.numdam.org/item/AST_1993__217__251_0/}{Numdam}.
+\end{thebibliography}
+\end{document}
