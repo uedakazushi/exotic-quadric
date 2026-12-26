@@ -1,6 +1,6 @@
 # 作業指示
 
-2026-12-26 / v0.1
+2026-12-26 / v0.2
 
 [研究方針](00_research_plan.md)を最初に読む。本研究は GitHub の uedakazushi/exotic-quadric（公開、main 正本）で管理する。主稿は papers/exotic-quadric.tex。三次元の別稿と作業領域を混同しない。高次元では微分同相型の判定に法束が必要。
 
